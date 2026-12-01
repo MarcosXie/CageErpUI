@@ -35,6 +35,15 @@ no celular e `preload="none"`: nao baixa o video antecipadamente nem inicia
 automaticamente. Ha um link para abrir o arquivo diretamente e aviso de falha
 de carregamento. Os dois arquivos de midia precisam acompanhar o deploy.
 
+A secao "Checkout continuo" (`#checkout-continuo`) usa o video
+[public/media/CheckContinuo.mp4](public/media/CheckContinuo.mp4) (versao web 720p
+H.264/AAC com `faststart` do original `CheckContinuo.mp4` da raiz do workspace) e a capa
+[checkcontinuo-poster.jpg](public/media/checkcontinuo-poster.jpg). Ela mostra a
+divisao da area dos itens comprados para o proximo cliente iniciar a compra logo
+apos o anterior terminar, e informa que no video o processo e automatico, mas na
+primeira versao a liberacao sera manual, feita pelo atendente. Segue o mesmo
+comportamento do player do CageCluster.
+
 ## Comandos
 
 ```powershell

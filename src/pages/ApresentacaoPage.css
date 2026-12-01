@@ -397,6 +397,10 @@
   border-top: 1px solid #b9bea524;
 }
 
+.presentation-cluster-reverse {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
 .presentation-cluster-copy > p:not(.presentation-eyebrow) {
   max-width: 480px;
   margin-top: 20px;

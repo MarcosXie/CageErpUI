@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChartNoAxesCombined,
   CirclePlay,
+  Hand,
   Mail,
   MapPin,
   MessageCircle,
@@ -13,11 +14,13 @@ import {
   ShoppingCart,
   Store,
   Users,
+  Zap,
 } from 'lucide-react'
 import './ApresentacaoPage.css'
 
 const videoUrl = '/media/CageOuts-Promo.mp4'
 const clusterVideoUrl = '/media/CageCluster.mp4'
+const continuousVideoUrl = '/media/CheckContinuo.mp4'
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   'Av. Manuel Bandeira, 360, Vila Leopoldina, São Paulo - SP, 05317-020',
 )}`
@@ -33,6 +36,7 @@ const contacts = [
 export default function ApresentacaoPage() {
   const [videoError, setVideoError] = useState(false)
   const [clusterVideoError, setClusterVideoError] = useState(false)
+  const [continuousVideoError, setContinuousVideoError] = useState(false)
 
   useEffect(() => {
     const previousTitle = document.title
@@ -242,6 +246,72 @@ export default function ApresentacaoPage() {
               </a>
             </figcaption>
           </figure>
+        </section>
+
+        <section id="checkout-continuo" className="presentation-cluster presentation-cluster-reverse presentation-container" aria-labelledby="continuous-title">
+          <figure className="presentation-film">
+            <div className="presentation-film-heading">
+              <span><span className="presentation-status-dot" /> CHECKOUT CONTÍNUO</span>
+              <span>ÁREA DIVIDIDA</span>
+            </div>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/media/checkcontinuo-poster.jpg"
+              src={continuousVideoUrl}
+              aria-label="Vídeo do checkout contínuo"
+              aria-describedby="continuous-video-caption"
+              onError={(event) => {
+                console.error('Não foi possível carregar o vídeo do checkout contínuo.', event.currentTarget.error)
+                setContinuousVideoError(true)
+              }}
+            >
+              Seu navegador não suporta este vídeo. <a href={continuousVideoUrl}>Abra o vídeo diretamente.</a>
+            </video>
+            {continuousVideoError && (
+              <p className="presentation-video-error" role="alert">
+                Não foi possível carregar o vídeo. Tente abri-lo pelo link abaixo
+                ou fale com nossa equipe.
+              </p>
+            )}
+            <figcaption id="continuous-video-caption">
+              <div>
+                <strong>Um cliente termina, o próximo já começa.</strong>
+                <span>Veja a área do checkout dividida para compras em sequência.</span>
+              </div>
+              <a href={continuousVideoUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir vídeo do checkout contínuo em uma nova aba">
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </a>
+            </figcaption>
+          </figure>
+
+          <div className="presentation-cluster-copy">
+            <p className="presentation-eyebrow">Checkout contínuo</p>
+            <h2 id="continuous-title">Sem espera entre<br /><em>uma compra e outra.</em></h2>
+            <p>
+              A área dos itens comprados é separada do restante do checkout.
+              Assim, assim que um cliente conclui o pagamento, o próximo já pode
+              iniciar a própria compra, sem esperar a retirada terminar.
+            </p>
+            <ul className="presentation-cluster-points">
+              <li>
+                <ShoppingCart size={24} strokeWidth={1.5} aria-hidden="true" />
+                <span><strong>Área dos itens comprados separada</strong> da área da compra seguinte.</span>
+              </li>
+              <li>
+                <Zap size={24} strokeWidth={1.5} aria-hidden="true" />
+                <span><strong>Caixa liberado na hora</strong> para o próximo cliente.</span>
+              </li>
+              <li>
+                <Hand size={24} strokeWidth={1.5} aria-hidden="true" />
+                <span>
+                  <strong>No vídeo, o processo é automático.</strong> Na primeira
+                  versão, a liberação será manual, feita pelo atendente.
+                </span>
+              </li>
+            </ul>
+          </div>
         </section>
 
         <section id="visita" className="presentation-visit presentation-container" aria-labelledby="visit-title">
