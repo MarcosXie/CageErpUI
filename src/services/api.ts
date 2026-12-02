@@ -15,7 +15,8 @@ export const api = axios.create({
 
 export function getApiErrorMessage(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error)) {
-    const message = error.response?.data?.message
+    const body = error.response?.data
+    const message = body?.message ?? body?.detail ?? body?.title
     if (typeof message === 'string' && message.trim()) {
       return message
     }

@@ -1,10 +1,10 @@
 import { api } from './api'
-import type { TransactionDetail, TransactionSummary } from '../types/transactions'
+import type { TransactionDetail, TransactionPage } from '../types/transactions'
 
 const endpoint = '/CageOutTransaction'
 
-export async function getTransactions(): Promise<TransactionSummary[]> {
-  const response = await api.get<TransactionSummary[]>(endpoint)
+export async function getTransactions(page: number, pageSize = 50): Promise<TransactionPage> {
+  const response = await api.get<TransactionPage>(endpoint, { params: { page, pageSize } })
   return response.data
 }
 

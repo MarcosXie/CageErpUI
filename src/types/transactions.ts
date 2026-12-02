@@ -14,7 +14,16 @@ export interface TransactionSummary {
   totalAmount: number
   itemCount: number
   createdAt: string
+}
+
+export interface TransactionDetail extends TransactionSummary {
   items: TransactionItem[]
 }
 
-export type TransactionDetail = TransactionSummary
+export interface TransactionPage {
+  items: TransactionSummary[]
+  page: number
+  pageSize: number
+  totalCount: number
+  totalPages: number
+}

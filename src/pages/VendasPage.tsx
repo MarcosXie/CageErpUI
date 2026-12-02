@@ -25,16 +25,21 @@ function formatDate(value: string) {
 export default function VendasPage() {
   const [transactions, setTransactions] = useState<TransactionSummary[]>([])
   const [selectedTransaction, setSelectedTransaction] = useState<TransactionDetail | null>(null)
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(0)
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingDetail, setIsLoadingDetail] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const loadTransactions = useCallback(async () => {
+  const loadTransactions = useCallback(async (requestedPage: number) => {
     setIsLoading(true)
     setError(null)
 
     try {
-      setTransactions(await getTransactions())
+      const result = await getTransactions(requestedPage)
+      setTransactions(result.items)
+      setPage(result.page)
+      setTotalPages(result.totalPages)
     } catch (requestError) {
       setError(getApiErrorMessage(requestError, 'Não foi possível carregar as vendas agora.'))
     } finally {
@@ -43,8 +48,8 @@ export default function VendasPage() {
   }, [])
 
   useEffect(() => {
-    void loadTransactions()
-  }, [loadTransactions])
+    void loadTransactions(page)
+  }, [loadTransactions, page])
 
   async function showTransactionDetail(transactionId: string) {
     setIsLoadingDetail(true)
@@ -68,7 +73,7 @@ export default function VendasPage() {
         </div>
         <button
           type="button"
-          onClick={() => void loadTransactions()}
+          onClick={() => void loadTransactions(page)}
           disabled={isLoading}
           className="flex h-10 items-center gap-2 border border-[#b9c7bd] bg-white px-3 text-sm font-semibold text-[#183c34] transition-colors hover:bg-[#edf3ee] disabled:cursor-not-allowed disabled:opacity-60"
         >
@@ -128,6 +133,32 @@ export default function VendasPage() {
           </div>
         )}
       </div>
+
+      {totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between text-sm text-[#526158]">
+          <span>
+            Página {page} de {totalPages}
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
+              disabled={isLoading || page <= 1}
+              className="h-9 border border-[#b9c7bd] bg-white px-3 font-semibold text-[#183c34] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+              disabled={isLoading || page >= totalPages}
+              className="h-9 border border-[#b9c7bd] bg-white px-3 font-semibold text-[#183c34] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Próxima
+            </button>
+          </div>
+        </div>
+      )}
 
       {(selectedTransaction || isLoadingDetail) && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#11231e]/35 px-4 py-6" role="presentation">
