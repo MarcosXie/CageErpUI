@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation, useMatch } from 'react-router-dom'
 import {
   ArrowDown,
   ArrowUpRight,
@@ -16,6 +17,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
+import CompraNormalDiagram from './CompraNormalDiagram'
 import './ApresentacaoPage.css'
 
 const videoUrl = '/media/CageOuts-Promo.mp4'
@@ -34,9 +36,16 @@ const contacts = [
 ]
 
 export default function ApresentacaoPage() {
+  const isFlowsPage = Boolean(useMatch('/apresentacao/fluxos'))
+  const { pathname, hash } = useLocation()
   const [videoError, setVideoError] = useState(false)
   const [clusterVideoError, setClusterVideoError] = useState(false)
   const [continuousVideoError, setContinuousVideoError] = useState(false)
+  const sectionHref = (section: string) => `${isFlowsPage ? '/apresentacao' : ''}#${section}`
+
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   useEffect(() => {
     const previousTitle = document.title
@@ -59,21 +68,71 @@ export default function ApresentacaoPage() {
       <a className="presentation-skip-link" href="#conteudo">Pular para o conteúdo</a>
 
       <header className="presentation-header presentation-container">
-        <a className="presentation-brand" href="#inicio" aria-label="CageOuts — início">
+        <a className="presentation-brand" href={sectionHref('inicio')} aria-label="CageOuts — início">
           <img src="/branding/logo-cageouts.png" alt="CageOuts" width="574" height="460" />
           <span>Um novo olhar para o atacarejo.</span>
         </a>
         <nav aria-label="Navegação da apresentação">
-          <a className="presentation-nav-link" href="#solucao">O ecossistema</a>
-          <a className="presentation-nav-link" href="#cagecluster">CageCluster</a>
-          <a className="presentation-nav-link" href="#visita">Visite a CageOuts</a>
-          <a className="presentation-nav-contact" href="#contato">
+          <a className="presentation-nav-link" href={sectionHref('solucao')}>O ecossistema</a>
+          <a className="presentation-nav-link" href={sectionHref('cagecluster')}>CageCluster</a>
+          <a className="presentation-nav-link" href={sectionHref('visita')}>Visite a CageOuts</a>
+          <a className="presentation-nav-contact" href={sectionHref('contato')}>
             Agende uma demo <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </nav>
       </header>
 
+      <nav className="presentation-tabs presentation-container" aria-label="Seções da CageOuts">
+        <Link to="/apresentacao" aria-current={!isFlowsPage ? 'page' : undefined}>Apresentação</Link>
+        <Link to="/apresentacao/fluxos" aria-current={isFlowsPage ? 'page' : undefined}>Cage Flow</Link>
+      </nav>
+
       <main id="conteudo">
+        {isFlowsPage ? (
+        <section id="fluxos" className="presentation-flows presentation-container" aria-labelledby="flows-title">
+          <div className="presentation-section-heading">
+            <p className="presentation-eyebrow">Da leitura à retirada</p>
+            <h1 id="flows-title">Conheça os <em>fluxos de uso.</em></h1>
+            <p>Veja como acontece uma compra normal, desde a leitura dos produtos até a retirada.</p>
+          </div>
+          <article className="presentation-flow-card" aria-labelledby="purchase-flow-title">
+            <div className="presentation-flow-heading">
+              <span>01 · COMPRA</span>
+              <h2 id="purchase-flow-title">Compra normal</h2>
+              <p>
+                O caixa precisa estar aberto. O cliente lê cada produto, aguarda a validação e
+                repete o processo para os demais itens. Produtos aprovados ficam disponíveis
+                para pagamento; itens pendentes ou reprovados não entram na compra.
+              </p>
+            </div>
+            <p className="presentation-flow-hint">Role o diagrama para explorar todas as etapas.</p>
+            <CompraNormalDiagram />
+            <p className="presentation-flow-note">O pagamento no aplicativo é simulado atualmente. As validações disponíveis dependem da configuração do caixa.</p>
+          </article>
+          <div className="presentation-flow-details">
+            <section aria-labelledby="purchase-rejection-title">
+              <h2 id="purchase-rejection-title">Quando um produto não é aprovado</h2>
+              <p>
+                O sistema indica a reprovação por peso, imagem ou falha no cadastro. Siga a
+                instrução mostrada na tela e retire o produto pela área indicada. Se não souber
+                como prosseguir, acione o atendente. Não tente concluir enquanto houver um item
+                pendente de validação.
+              </p>
+            </section>
+            <section aria-labelledby="purchase-multiple-title">
+              <h2 id="purchase-multiple-title">Compra de várias unidades do mesmo produto</h2>
+              <p>
+                Use a opção de compra múltipla quando disponível. Informe a quantidade,
+                identifique o produto e coloque as unidades na balança conforme a orientação
+                da tela. O sistema avalia o peso total da quantidade informada; se aprovado, o
+                grupo segue para o carrinho como uma compra. A validação de imagem também pode
+                ser aplicada quando estiver habilitada e houver peso de referência cadastrado.
+              </p>
+            </section>
+          </div>
+        </section>
+        ) : (
+        <>
         <section id="inicio" className="presentation-hero presentation-container" aria-labelledby="presentation-title">
           <div className="presentation-hero-copy">
             <p className="presentation-slogan">O <strong>Próximo</strong> passo do seu atacarejo.</p>
@@ -378,10 +437,12 @@ export default function ApresentacaoPage() {
             </a>
           </div>
         </section>
+        </>
+        )}
       </main>
 
       <footer className="presentation-footer presentation-container">
-        <a href="#inicio" aria-label="CageOuts — voltar ao início">Cage<span>Outs</span><span className="presentation-footer-dot">.</span></a>
+        <a href={sectionHref('inicio')} aria-label="CageOuts — voltar ao início">Cage<span>Outs</span><span className="presentation-footer-dot">.</span></a>
         <p>Um ecossistema completo para transformar o atacarejo.</p>
         <span>São Paulo · Brasil</span>
       </footer>

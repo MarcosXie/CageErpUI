@@ -27,6 +27,7 @@ export default function App() {
         <Suspense fallback={<div className="p-6 text-sm text-[#5e675f]" role="status">Carregando página...</div>}>
           <Routes>
             <Route path="/apresentacao" element={<ApresentacaoPage />} />
+            <Route path="/apresentacao/fluxos" element={<ApresentacaoPage />} />
             <Route path="/login" element={<LoginPage />} />
 
             <Route element={<ProtectedRoute />}>
