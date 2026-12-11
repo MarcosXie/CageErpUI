@@ -17,7 +17,7 @@ import {
   Users,
   Zap,
 } from 'lucide-react'
-import CompraNormalDiagram from './CompraNormalDiagram'
+import CageFlowPage from './CageFlowPage'
 import './ApresentacaoPage.css'
 
 const videoUrl = '/media/CageOuts-Promo.mp4'
@@ -89,48 +89,7 @@ export default function ApresentacaoPage() {
 
       <main id="conteudo">
         {isFlowsPage ? (
-        <section id="fluxos" className="presentation-flows presentation-container" aria-labelledby="flows-title">
-          <div className="presentation-section-heading">
-            <p className="presentation-eyebrow">Da leitura à retirada</p>
-            <h1 id="flows-title">Conheça os <em>fluxos de uso.</em></h1>
-            <p>Veja como acontece uma compra normal, desde a leitura dos produtos até a retirada.</p>
-          </div>
-          <article className="presentation-flow-card" aria-labelledby="purchase-flow-title">
-            <div className="presentation-flow-heading">
-              <span>01 · COMPRA</span>
-              <h2 id="purchase-flow-title">Compra normal</h2>
-              <p>
-                O caixa precisa estar aberto. O cliente lê cada produto, aguarda a validação e
-                repete o processo para os demais itens. Produtos aprovados ficam disponíveis
-                para pagamento; itens pendentes ou reprovados não entram na compra.
-              </p>
-            </div>
-            <p className="presentation-flow-hint">Role o diagrama para explorar todas as etapas.</p>
-            <CompraNormalDiagram />
-            <p className="presentation-flow-note">O pagamento no aplicativo é simulado atualmente. As validações disponíveis dependem da configuração do caixa.</p>
-          </article>
-          <div className="presentation-flow-details">
-            <section aria-labelledby="purchase-rejection-title">
-              <h2 id="purchase-rejection-title">Quando um produto não é aprovado</h2>
-              <p>
-                O sistema indica a reprovação por peso, imagem ou falha no cadastro. Siga a
-                instrução mostrada na tela e retire o produto pela área indicada. Se não souber
-                como prosseguir, acione o atendente. Não tente concluir enquanto houver um item
-                pendente de validação.
-              </p>
-            </section>
-            <section aria-labelledby="purchase-multiple-title">
-              <h2 id="purchase-multiple-title">Compra de várias unidades do mesmo produto</h2>
-              <p>
-                Use a opção de compra múltipla quando disponível. Informe a quantidade,
-                identifique o produto e coloque as unidades na balança conforme a orientação
-                da tela. O sistema avalia o peso total da quantidade informada; se aprovado, o
-                grupo segue para o carrinho como uma compra. A validação de imagem também pode
-                ser aplicada quando estiver habilitada e houver peso de referência cadastrado.
-              </p>
-            </section>
-          </div>
-        </section>
+        <CageFlowPage />
         ) : (
         <>
         <section id="inicio" className="presentation-hero presentation-container" aria-labelledby="presentation-title">

@@ -29,6 +29,7 @@
 
 .presentation-page a:focus-visible,
 .presentation-page video:focus-visible,
+.presentation-flow-summary:focus-visible,
 .presentation-flow-diagram:focus-visible {
   outline: 2px solid var(--presentation-teal);
   outline-offset: 6px;
@@ -462,33 +463,87 @@
   font-weight: 600;
 }
 
+.presentation-container.presentation-flows {
+  width: min(1920px, calc(100% - clamp(40px, 5vw, 96px)));
+}
+
 .presentation-flows {
   padding-block: 64px 78px;
   border-top: 1px solid #b9bea524;
 }
 
 .presentation-flow-card {
-  margin-top: 36px;
+  margin-top: 16px;
   overflow: hidden;
   border: 1px solid #b9bea540;
   border-radius: 12px;
   background: #1a202b;
 }
 
-.presentation-flow-heading {
-  padding: 24px 28px 8px;
+.presentation-flow-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }
 
-.presentation-flow-heading > span {
+.presentation-page .presentation-flow-index a {
+  padding: 10px 15px;
+  border: 1px solid #b9bea540;
+  border-radius: 6px;
   color: var(--presentation-teal);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.presentation-page .presentation-flow-heading h2 {
-  margin-top: 10px;
-  font-size: 21px;
+.presentation-flow-index a:hover {
+  background: #b9bea514;
+}
+
+.presentation-flow-section,
+.presentation-flow-observations {
+  margin-top: 60px;
+}
+
+.presentation-flow-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.presentation-flow-summary::-webkit-details-marker {
+  display: none;
+}
+
+.presentation-flow-summary:hover {
+  background: #b9bea50a;
+}
+
+.presentation-flow-summary h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.presentation-flow-summary span {
+  color: var(--presentation-teal);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.presentation-flow-copy {
+  padding: 0 28px 8px;
+  color: var(--presentation-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.presentation-flow-copy strong,
+.presentation-flow-observations strong {
+  color: var(--presentation-text);
 }
 
 .presentation-flows h1 {
@@ -499,7 +554,6 @@
   letter-spacing: -0.035em;
 }
 
-.presentation-flow-heading p,
 .presentation-page .presentation-flow-hint,
 .presentation-page .presentation-flow-note {
   margin-top: 8px;
@@ -546,8 +600,8 @@
 
 .presentation-flow-diagram svg {
   display: block;
-  width: 100%;
-  min-width: 760px;
+  width: 90%;
+  min-width: 680px;
   height: auto;
   margin: auto;
 }
@@ -562,10 +616,7 @@
 }
 
 .presentation-flow-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .presentation-flow-details section {
@@ -573,7 +624,7 @@
   border-top: 1px solid #b9bea540;
 }
 
-.presentation-page .presentation-flow-details h2 {
+.presentation-page .presentation-flow-details h3 {
   margin: 0;
   font-size: 19px;
   font-weight: 600;
@@ -585,6 +636,16 @@
   color: var(--presentation-muted);
   font-size: 14px;
   line-height: 1.85;
+}
+
+.presentation-flow-observations ul {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-left: 22px;
+  color: var(--presentation-muted);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .presentation-visit {
@@ -877,10 +938,6 @@
 
   .presentation-flows {
     padding-block: 44px 48px;
-  }
-
-  .presentation-flow-details {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .presentation-visit {
