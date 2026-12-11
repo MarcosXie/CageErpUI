@@ -5,7 +5,7 @@ Frontend administrativo em React, Vite, TypeScript e Tailwind, criado para evolu
 O header possui a opcao **Vendas**, que consulta o historico em `GET /api/CageOutTransaction` e permite abrir o detalhe dos itens de cada compra. A tela trata carregamento, erro e lista vazia.
 
 ## Apresentacao comercial
-
+b
 A rota publica `/apresentacao` e a landing page da CageOuts para os QR Codes dos
 convites. Nao exige login, nao consulta a API e nao exibe o menu administrativo.
 Use no QR Code a URL completa do frontend publicado seguida de `/apresentacao`.
